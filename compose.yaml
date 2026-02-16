@@ -1,0 +1,27 @@
+services:
+  rate-limiter-app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      IP_REQUESTS_PER_SECOND: 5
+      API_TOKEN_REQUESTS_PER_SECOND: "chave1:10,chave2:5,chave3:6"
+      REFRESH_INTERVAL_IN_MINUTES: 1
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ""
+      REDIS_DB: 2
+    networks:
+      - back-end-network
+  redis:
+    image: "redis:alpine"
+    volumes:
+      - redis-data:/data
+    networks:
+      - back-end-network
+volumes:
+  redis-data:
+
+networks:
+  back-end-network:
+    driver: bridge
